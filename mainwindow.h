@@ -21,6 +21,7 @@ private slots:
     void onOpenPotionsBtnClicked();
     void onOpenGearsBtnClicked();
     void onAnimationTick();
+    void onAboutClicked();
 private:
     Ui::MainWindow *ui;
     SolsCore core;

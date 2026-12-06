@@ -5,12 +5,14 @@
 #include "gearsdialog.h"
 #include <QFile>
 #include <QTextStream>
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow) {
     ui->setupUi(this);
     setWindowTitle("Sol's RNG");
     resize(420, 620);
 
+    connect(ui->action, &QAction::triggered, this, &MainWindow::onAboutClicked);
     connect(ui->rollButton, &QPushButton::clicked, this, &MainWindow::onRollButtonClicked);
     connect(ui->autoRollCheck, &QCheckBox::toggled, this, &MainWindow::onAutoRollCheckToggled);
     connect(ui->openInvBtn, &QPushButton::clicked, this, &MainWindow::onOpenInvBtnClicked);
@@ -127,4 +129,13 @@ void MainWindow::onOpenGearsBtnClicked()
     dlg.exec();
     saveGame();
     updateUi();
+}
+
+void MainWindow::onAboutClicked()
+{
+    QMessageBox::about(this, "О программе",
+    "<h2>Sol's RNG<h2>"
+    "<p><b>Разработчик:</b> Руслан</p>"
+    "<p><b>Версия программы:</b> 1.3</p>"
+    "<p>Версия Qt: " QT_VERSION_STR "</p>");
 }

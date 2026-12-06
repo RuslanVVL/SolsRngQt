@@ -15,7 +15,11 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="QTextBrowser" name="inventoryBrowser"/>
+    <widget class="QTextBrowser" name="inventoryBrowser">
+     <property name="styleSheet">
+      <string notr="true">color: white</string>
+     </property>
+    </widget>
    </item>
    <item>
     <widget class="QPushButton" name="closeBtn">
