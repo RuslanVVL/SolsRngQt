@@ -1,0 +1,9 @@
+build/
+*.pro.user*
+*.o
+*.moc
+moc_*
+ui_*
+qrc_*
+Makefile*
+save_qt.txt
