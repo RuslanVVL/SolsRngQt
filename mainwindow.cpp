@@ -13,6 +13,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     resize(420, 620);
 
     connect(ui->action, &QAction::triggered, this, &MainWindow::onAboutClicked);
+    connect(ui->actionabout_Qt, &QAction::triggered, this, &MainWindow::onQtClicked);
     connect(ui->rollButton, &QPushButton::clicked, this, &MainWindow::onRollButtonClicked);
     connect(ui->autoRollCheck, &QCheckBox::toggled, this, &MainWindow::onAutoRollCheckToggled);
     connect(ui->openInvBtn, &QPushButton::clicked, this, &MainWindow::onOpenInvBtnClicked);
@@ -136,6 +137,10 @@ void MainWindow::onAboutClicked()
     QMessageBox::about(this, "О программе",
     "<h2>Sol's RNG<h2>"
     "<p><b>Разработчик:</b> Руслан</p>"
-    "<p><b>Версия программы:</b> 1.3</p>"
-    "<p>Версия Qt: " QT_VERSION_STR "</p>");
+    "<p><b>Версия программы:</b> 1.3</p>");
+}
+
+void MainWindow::onQtClicked()
+{
+    QMessageBox::aboutQt(this, "О программе Qt");
 }

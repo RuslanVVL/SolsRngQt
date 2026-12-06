@@ -22,6 +22,7 @@ private slots:
     void onOpenGearsBtnClicked();
     void onAnimationTick();
     void onAboutClicked();
+    void onQtClicked();
 private:
     Ui::MainWindow *ui;
     SolsCore core;
